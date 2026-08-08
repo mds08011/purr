@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12100e">
+<!-- Same reasoning as the player page: a gift on a public URL with no auth
+     has no business being findable by searching a name. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Studio Field Manual — The Purr Sessions</title>
+<meta name="description" content="How to record Heidi on the Tascam DR-05.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #12100e;
+    --surface: #1c1917;
+    --line: #2e2926;
+    --text: #f7f1e8;
+    --muted: #a49c92;
+    --accent: #e8a33d;
+    --accent-2: #c9713f;
+  }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(120% 60% at 50% -10%, #241f1a 0%, transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100dvh;
+    padding: max(24px, env(safe-area-inset-top)) 20px
+             max(40px, env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  main { width: 100%; max-width: 660px; margin: 0 auto; }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400; font-size: 30px; line-height: 1.25;
+    letter-spacing: .01em; margin: 8px 0 6px;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400; font-size: 21px; color: var(--accent);
+    margin: 38px 0 12px;
+  }
+  p { margin: 0 0 16px; }
+  hr { border: none; border-top: 1px solid var(--line); margin: 34px 0; }
+  strong { color: var(--text); font-weight: 600; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin: 0 0 10px; }
+  li::marker { color: var(--accent); }
+  ul ul, ol ul { margin-top: 10px; }
+
+  /* The "*Why:*" asides. They are the most useful part of the manual for
+     someone who has not done this before, so give them their own shape
+     instead of letting them read as an afterthought in italics. */
+  li > em:only-child {
+    display: block; font-style: normal; color: var(--muted);
+    font-size: 14.5px; line-height: 1.6;
+    border-left: 2px solid var(--line); padding: 2px 0 2px 12px;
+  }
+  ul ul > li { list-style: none; margin-left: -22px; }
+
+  .note {
+    background: var(--surface); border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px; padding: 16px 18px; margin: 0 0 30px;
+    color: var(--text); font-size: 15px; line-height: 1.6;
+  }
+
+  .back {
+    display: inline-block; margin-bottom: 26px;
+    color: var(--muted); text-decoration: none; font-size: 14px;
+    transition: color .2s;
+  }
+  .back:hover { color: var(--accent); }
+  a { color: var(--accent); }
+
+  footer {
+    margin-top: 44px; border-top: 1px solid var(--line); padding-top: 20px;
+    color: var(--muted); font-size: 13.5px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">&larr; Back to the record</a>
+  <h1>The Purr Sessions — Session Engineer's Field Manual</h1>
+  <div class="note">Nothing on this page (or the website) records or uploads anything — it&#x27;s just the manual.</div>
+  <p>Welcome to the label. This manual covers everything needed to record Heidi on the
+  Tascam DR-05. The recorder captures raw audio to its memory card; all cleanup,
+  looping, and publishing happens later on a computer. </p>
+  <p>The big idea behind every rule here: a purr is a very low, very quiet sound
+  (roughly 25–150 Hz — lower than almost any human voice), and most recording gear
+  is designed to <em>remove</em> sounds like that. Our job is to stop the machine from
+  helping.</p>
+  <hr>
+  <h2>The rig</h2>
+  <ul>
+  <li>Tascam DR-05 recorder (2× AA batteries — swap if the battery icon is low)</li>
+  <li>A folded towel or blanket to set it on</li>
+  <li>Earbuds/headphones for playback checks</li>
+  <li>Treats (talent compensation)</li>
+  </ul>
+  <hr>
+  <h2>Pre-flight check — 30 seconds, before every session</h2>
+  <p>The settings should stay put between sessions, but verify. From the home screen:</p>
+  <ol>
+  <li>Press <strong>MENU</strong> → highlight <strong>REC SETTING</strong> with <strong>+/−</strong> → press <strong>▶</strong> to enter</li>
+  <li>Find <strong>LOW CUT</strong> → press <strong>▶</strong> → make sure it says <strong>OFF</strong> → <strong>▶</strong> to confirm
+   - <em>Why: the low-cut filter deletes low frequencies to fight air-conditioner
+   hum and wind. Heidi's purr lives at exactly those frequencies — with low cut
+   on, the recorder politely filters out the entire point of the session.</em></li>
+  <li>Glance at <strong>FORMAT</strong> while you're there — it should say <strong>WAV</strong> (16 or 24 bit,
+   either is fine). Not MP3.
+   - <em>Why: WAV is the raw, uncompressed signal. The cleanup software needs
+   everything, including parts you can't consciously hear.</em></li>
+  <li>Press <strong>HOME/■</strong> to back all the way out</li>
+  <li>On the standby screen, confirm the remaining-time number is comfortably large</li>
+  </ol>
+  <p>Ignore everything else in the menus — especially the AUTO REC / MODE / LEVEL
+  section, which is a sound-activated trigger we don't use. If something looks
+  weird, leave it and tell the label.</p>
+  <hr>
+  <h2>Set the room</h2>
+  <ul>
+  <li>Quietest room in the house, <strong>door and windows closed, HVAC off, phones
+   silenced</strong>, as far from the refrigerator as possible</li>
+  <li><em>Why: the software can subtract steady background noise, but the less there
+   is, the more purr survives the cleaning.</em></li>
+  <li>Recorder on the <strong>folded towel</strong>, aimed 4–6 inches from Heidi's chest/throat</li>
+  <li><strong>Never hold the recorder in your hand</strong></li>
+  <li><em>Why: fingers on the case make low rumbling noises — at the same frequencies
+   as the purr, which makes them impossible to clean out later.</em></li>
+  </ul>
+  <hr>
+  <h2>Step 1 — Room tone (every session, before the cat)</h2>
+  <ol>
+  <li>Press <strong>RECORD once</strong> — the light blinks: this is <em>standby</em>, not recording</li>
+  <li>Press <strong>RECORD again</strong> — light goes solid: rolling</li>
+  <li>Record <strong>10–15 seconds of the silent room</strong>. No cat, no talking, no moving</li>
+  <li>Press <strong>■</strong> to stop
+   - <em>Why: this is the reference measurement. The software compares "empty room"
+   against "room plus Heidi" and subtracts one from the other — so the quality
+   of the silence matters as much as the quality of the purr.</em></li>
+  </ol>
+  <hr>
+  <h2>Step 2 — Levels</h2>
+  <ol>
+  <li>Get Heidi settled and purring near the recorder, then press <strong>RECORD once</strong>
+   (blinking standby — meters appear on screen)</li>
+  <li>The <strong>+ and − buttons now set the recording level</strong> (a number from 0–90).
+   Watch the meter: there's a small <strong>▶ mark at −12</strong> — adjust until the purr
+   makes the bars bounce around that mark</li>
+  <li><strong>Never let the bars slam to the far right / hit the red</strong>
+   - <em>Why: too quiet is completely fixable in software. Too loud ("clipping")
+   permanently destroys the audio — it's the one unfixable mistake.</em></li>
+  <li>If +/− doesn't change anything, press <strong>QUICK</strong>, set the level option to
+   <strong>OFF</strong> (manual), and try again</li>
+  </ol>
+  <hr>
+  <h2>Step 3 — The take</h2>
+  <ol>
+  <li>Press <strong>RECORD again</strong> — solid light, rolling</li>
+  <li>Let it run <strong>5–15 minutes</strong>. Longer is better: the software hunts for the
+   cleanest continuous stretch, and you can't know which stretch that is yet</li>
+  <li>Pet her on the side <strong>away</strong> from the recorder; small rustles are fine —
+   <strong>don't stop the recording for them</strong></li>
+  <li>Press <strong>■</strong> when she's done. Repeat as often as she allows — every take helps</li>
+  </ol>
+  <hr>
+  <h2>Wrap-up</h2>
+  <ul>
+  <li>Playback check: plug in earbuds, press <strong>▶</strong>, listen for 30 seconds. Pass = the
+   purr is clearly louder than the background hiss</li>
+  <li>Leave everything on the card — every take, every room tone, even flawed ones.
+   The label copies the files off and runs the processing; imperfect takes still
+   contribute usable seconds</li>
+  </ul>
+  <h2>Troubleshooting</h2>
+  <ul>
+  <li><strong>Meters not moving:</strong> you're on the home screen — press RECORD once for standby</li>
+  <li><strong>Screen says card error or full:</strong> stop and tell the label</li>
+  <li><strong>Talent refuses to perform:</strong> treats, lap, patience. She predates the label
+   and knows it</li>
+  </ul>
+  <footer>The Purr Sessions (2026)</footer>
+</main>
+</body>
+</html>

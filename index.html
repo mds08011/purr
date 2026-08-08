@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12100e">
+<!-- Keep this out of search results. It's a gift on a public URL with no
+     auth; there's no reason for it to be findable by searching a name, and
+     definitely not before the anniversary. Remove if you ever want it indexed. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Purr — Heidi</title>
+<meta name="description" content="The Purr Sessions (2026)">
+<meta property="og:title" content="Purr — Heidi">
+<meta property="og:description" content="The Purr Sessions (2026)">
+<meta property="og:type" content="music.song">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #12100e;
+    --surface: #1c1917;
+    --line: #2e2926;
+    --text: #f7f1e8;
+    --muted: #a49c92;
+    --accent: #e8a33d;
+    --accent-2: #c9713f;
+  }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(120% 80% at 50% -10%, #241f1a 0%, transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    padding: max(24px, env(safe-area-inset-top)) 20px
+             max(28px, env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  main { width: 100%; max-width: 420px; margin: auto; text-align: center; }
+
+  /* ---- artwork ---- */
+  .art {
+    position: relative;
+    width: min(78vw, 300px);
+    aspect-ratio: 1;
+    margin: 0 auto 28px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #2a2320, #191512);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,.8);
+  }
+  .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .art .fallback {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 84px; opacity: .5;
+  }
+  /* Gentle breathing while it plays — a purr, not a strobe. */
+  .art.playing { animation: breathe 4.2s ease-in-out infinite; }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.022); }
+  }
+
+  /* ---- titles ---- */
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 13vw, 54px);
+    font-weight: 400; letter-spacing: .01em;
+    margin: 0 0 6px;
+  }
+  .artist { font-size: 19px; color: var(--accent); letter-spacing: .06em;
+             text-transform: uppercase; margin: 0 0 4px; }
+  .album  { font-size: 13.5px; color: var(--muted); margin: 0 0 34px; }
+
+  /* ---- transport ---- */
+  .transport { display: flex; align-items: center; justify-content: center;
+                gap: 22px; margin-bottom: 26px; }
+  button { font: inherit; color: inherit; cursor: pointer; border: none;
+            background: none; }
+  #play {
+    width: 88px; height: 88px; border-radius: 50%; flex: none;
+    background: linear-gradient(150deg, var(--accent), var(--accent-2));
+    color: #1a1410;
+    display: grid; place-items: center;
+    box-shadow: 0 10px 30px -8px rgba(232,163,61,.5);
+    transition: transform .12s ease, box-shadow .2s ease;
+  }
+  #play:hover { transform: scale(1.04); }
+  #play:active { transform: scale(.97); }
+  #play svg { width: 34px; height: 34px; fill: currentColor; }
+  #play:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
+  .ghost {
+    width: 44px; height: 44px; border-radius: 50%; flex: none;
+    color: var(--muted); border: 1px solid var(--line);
+    display: grid; place-items: center; font-size: 12px;
+    letter-spacing: .04em; transition: color .2s, border-color .2s;
+  }
+  .ghost[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+
+  /* ---- seek ---- */
+  .seek { margin-bottom: 30px; }
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 22px; background: none; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track {
+    height: 4px; border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) var(--pct,0%),
+                                var(--line) var(--pct,0%));
+  }
+  input[type=range]::-moz-range-track {
+    height: 4px; border-radius: 2px;
+    background: linear-gradient(to right, var(--accent) var(--pct,0%),
+                                var(--line) var(--pct,0%));
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent); margin-top: -5px;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 14px; height: 14px; border: none; border-radius: 50%;
+    background: var(--accent);
+  }
+  .times { display: flex; justify-content: space-between;
+            font-variant-numeric: tabular-nums;
+            font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  /* ---- footer ---- */
+  .links { display: flex; flex-direction: column; gap: 12px;
+            border-top: 1px solid var(--line); padding-top: 22px; }
+  a { color: var(--muted); text-decoration: none; font-size: 14px;
+       transition: color .2s; }
+  a:hover { color: var(--accent); }
+  .note {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 26px;
+    color: var(--muted); font-size: 14.5px; line-height: 1.6;
+  }
+  .note strong { color: var(--text); font-weight: 600; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden;
+         clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    .art.playing { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="art" id="art">
+    <div class="fallback">&#128049;</div>
+    <img id="photo" src="heidi.jpg" alt="Heidi" hidden>
+  </div>
+
+  <p class="artist">Heidi</p>
+  <h1>Purr</h1>
+  <p class="album">The Purr Sessions (2026)</p>
+
+  <div class="transport">
+    <button class="ghost" id="loop" aria-pressed="true"
+            title="Repeat" aria-label="Repeat">&#8635;</button>
+    <button id="play" aria-label="Play">
+      <svg id="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </button>
+    <button class="ghost" id="back" title="Back 30 seconds"
+            aria-label="Back 30 seconds">30</button>
+  </div>
+
+  <div class="seek">
+    <input type="range" id="bar" min="0" max="1000" value="0" step="1"
+           aria-label="Seek">
+    <div class="times"><span id="now">0:00</span><span id="dur">--:--</span></div>
+  </div>
+
+  <div class="links">
+    <a id="dl" href="purr_60min.mp3" download>Download the 60-minute cut (MP3)</a>
+    <a href="purr_10min.mp3" download>Shorter 10-minute cut</a>
+    <a href="studio/">Studio Field Manual</a>
+  </div>
+
+  <audio id="audio" src="purr_60min.mp3" preload="metadata" loop></audio>
+  <p class="sr" id="status" role="status"></p>
+
+
+</main>
+<script>
+(function () {
+  var audio = document.getElementById('audio');
+  if (!audio) return;
+  var play = document.getElementById('play'),
+      icon = document.getElementById('icon'),
+      bar  = document.getElementById('bar'),
+      now  = document.getElementById('now'),
+      dur  = document.getElementById('dur'),
+      art  = document.getElementById('art'),
+      loop = document.getElementById('loop'),
+      back = document.getElementById('back'),
+      status = document.getElementById('status'),
+      seeking = false;
+
+  var PLAY  = 'M8 5v14l11-7z',
+      PAUSE = 'M6 5h4v14H6zm8 0h4v14h-4z';
+
+  function clock(s) {
+    if (!isFinite(s)) return '--:--';
+    s = Math.floor(s);
+    var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    var mm = (h && m < 10 ? '0' : '') + m;
+    return (h ? h + ':' : '') + mm + ':' + (x < 10 ? '0' : '') + x;
+  }
+  function paint() {
+    var p = audio.duration ? (audio.currentTime / audio.duration) * 1000 : 0;
+    if (!seeking) bar.value = p;
+    bar.style.setProperty('--pct', (p / 10) + '%');
+    now.textContent = clock(audio.currentTime);
+  }
+
+  play.addEventListener('click', function () {
+    if (audio.paused) {
+      audio.play().catch(function (e) { status.textContent = 'Could not play: ' + e.message; });
+    } else {
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play', function () {
+    icon.setAttribute('d', PAUSE); play.setAttribute('aria-label', 'Pause');
+    art.classList.add('playing');
+  });
+  audio.addEventListener('pause', function () {
+    icon.setAttribute('d', PLAY); play.setAttribute('aria-label', 'Play');
+    art.classList.remove('playing');
+  });
+  audio.addEventListener('loadedmetadata', function () {
+    dur.textContent = clock(audio.duration); paint();
+  });
+  audio.addEventListener('timeupdate', paint);
+
+  bar.addEventListener('input', function () {
+    seeking = true;
+    bar.style.setProperty('--pct', (bar.value / 10) + '%');
+    if (audio.duration) now.textContent = clock(bar.value / 1000 * audio.duration);
+  });
+  bar.addEventListener('change', function () {
+    if (audio.duration) audio.currentTime = bar.value / 1000 * audio.duration;
+    seeking = false;
+  });
+
+  loop.addEventListener('click', function () {
+    audio.loop = !audio.loop;
+    loop.setAttribute('aria-pressed', String(audio.loop));
+  });
+  back.addEventListener('click', function () {
+    audio.currentTime = Math.max(0, audio.currentTime - 30);
+  });
+
+  // Space and arrows, but never while the slider has focus.
+  document.addEventListener('keydown', function (e) {
+    if (e.target === bar) return;
+    if (e.code === 'Space') { e.preventDefault(); play.click(); }
+    if (e.code === 'ArrowLeft')  audio.currentTime = Math.max(0, audio.currentTime - 10);
+    if (e.code === 'ArrowRight') audio.currentTime += 10;
+  });
+
+  // If the audio isn't uploaded yet, say so instead of failing silently.
+  audio.addEventListener('error', function () {
+    status.textContent = 'Audio unavailable.';
+    play.disabled = true;
+    dur.textContent = '--:--';
+  });
+
+  // Show the photo only once it actually loads.
+  var photo = document.getElementById('photo');
+  if (photo) {
+    photo.addEventListener('load', function () { photo.hidden = false; });
+    photo.addEventListener('error', function () { photo.remove(); });
+    if (photo.complete && photo.naturalWidth) photo.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
